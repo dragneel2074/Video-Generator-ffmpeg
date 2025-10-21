@@ -1,0 +1,44 @@
+{
+  "name": "video-generator",
+  "version": "1.0.0",
+  "description": "Browser-based video generator using FFmpeg.wasm - combines images and audio to create videos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node setup.js",
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "video",
+    "generator",
+    "ffmpeg",
+    "wasm",
+    "webassembly",
+    "browser",
+    "image",
+    "audio",
+    "mp4",
+    "converter"
+  ],
+  "author": "Video Generator Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/video-generator/video-generator"
+  },
+  "bugs": {
+    "url": "https://github.com/video-generator/video-generator/issues"
+  },
+  "homepage": "https://github.com/video-generator/video-generator#readme",
+  "dependencies": {},
+  "devDependencies": {},
+  "browserslist": [
+    "defaults",
+    "not ie 11",
+    "not op_mini all"
+  ]
+}

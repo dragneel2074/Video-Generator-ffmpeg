@@ -1,0 +1,52 @@
+[2:17:40 PM] Checking browser support...
+[2:17:40 PM] WebAssembly: true
+[2:17:40 PM] SharedArrayBuffer: true
+[2:17:40 PM] Secure Context: true
+[2:17:40 PM] Protocol: http:
+[2:17:40 PM] Debug system initialized
+[2:17:40 PM] Starting FFmpeg loading process...
+[2:17:40 PM] Trying local vendor loading strategy (local-only)...
+[2:17:40 PM] Loading FFmpeg from local vendor files...
+[2:17:40 PM] Local loading failed: Local vendor load failed: Failed to fetch
+[2:17:40 PM] FFmpeg local load failed. Ensure the following files exist under `/vendor/`:
+- ffmpeg-core.js
+- ffmpeg-core.wasm
+- ffmpeg-core.worker.js
+Also ensure your server serves these files with correct MIME types and CORP/CORS headers.
+If you prefer to use CDN, you can re-enable CDN loading in the code (not recommended for local dev).
+[2:17:40 PM] Using fallback mock FFmpeg
+[2:17:40 PM] Using mock FFmpeg for demonstration
+
+
+app-local.js:9 app-local: bootstrapped module loader for app.js
+app.js:188 [2:17:40 PM] Checking browser support...
+app.js:188 [2:17:40 PM] WebAssembly: true
+app.js:188 [2:17:40 PM] SharedArrayBuffer: true
+app.js:188 [2:17:40 PM] Secure Context: true
+app.js:188 [2:17:40 PM] Protocol: http:
+app.js:188 [2:17:40 PM] Debug system initialized
+app.js:188 [2:17:40 PM] Starting FFmpeg loading process...
+app.js:188 [2:17:40 PM] Trying local vendor loading strategy (local-only)...
+app.js:188 [2:17:40 PM] Loading FFmpeg from local vendor files...
+ffmpeg.min.js:1 [info] use ffmpeg.wasm v0.11.6
+ffmpeg.min.js:1 [info] load ffmpeg-core
+ffmpeg.min.js:1 [info] loading ffmpeg-core
+ffmpeg.min.js:1 Not allowed to load local resource: file:///vendor/ffmpeg-core.js
+(anonymous) @ ffmpeg.min.js:1
+app.js:188 [2:17:40 PM] Local loading failed: Local vendor load failed: Failed to fetch
+app.js:188 [2:17:40 PM] FFmpeg local load failed. Ensure the following files exist under `/vendor/`:
+- ffmpeg-core.js
+- ffmpeg-core.wasm
+- ffmpeg-core.worker.js
+Also ensure your server serves these files with correct MIME types and CORP/CORS headers.
+If you prefer to use CDN, you can re-enable CDN loading in the code (not recommended for local dev).
+app.js:188 [2:17:40 PM] Using fallback mock FFmpeg
+app.js:188 [2:17:40 PM] Using mock FFmpeg for demonstration
+
+
+In network console, ffmpeg-core.js is showing error
+
+Request URL
+file:///vendor/ffmpeg-core.js
+Referrer Policy
+strict-origin-when-cross-origin

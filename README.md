@@ -40,12 +40,15 @@ Cross-Origin-Embedder-Policy: require-corp
 
 ## 📋 How to Use
 
-1. **Open the App**: Open `index.html` in a modern web browser
-2. **Upload Image**: Click or drag & drop an image file (JPG, PNG, WebP)
-3. **Upload Audio**: Click or drag & drop an audio file (MP3, WAV, M4A)
-4. **Preview**: Check your image and audio in the preview section
-5. **Generate Video**: Click "Generate Video" button
-6. **Download**: Your video will be ready for download as MP4
+1. **Start the Server**: Run `node server.js` in your terminal/command prompt
+2. **Open the App**: Navigate to `http://localhost:3000` in a modern web browser
+3. **Upload Image**: Click or drag & drop an image file (JPG, PNG, WebP)
+4. **Upload Audio**: Click or drag & drop an audio file (MP3, WAV, M4A)
+5. **Preview**: Check your image and audio in the preview section
+6. **Generate Video**: Click "Generate Video" button
+7. **Download**: Your video will be ready for download as MP4
+
+**⚠️ Important**: Do NOT open `index.html` directly in the browser. Always use the server at `http://localhost:3000` to ensure proper CORS headers and FFmpeg.wasm functionality.
 
 ## 🛠️ Technical Implementation
 

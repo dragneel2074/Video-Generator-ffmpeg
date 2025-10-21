@@ -50,3 +50,103 @@ Request URL
 file:///vendor/ffmpeg-core.js
 Referrer Policy
 strict-origin-when-cross-origin
+
+
+FFmpeg Video Generator
+Combine an image and audio file to create a video. Drag and drop your files to get started.
+
+ Loading FFmpeg WebAssembly module... Please wait.
+⚠️ Isolation Warning: Running in fallback mode. The server likely lacks the necessary COOP/COEP headers. Video processing performance may be reduced.
+SAB: true | HTTPS/Localhost: true | Protocol: http:
+1
+Upload Image
+Click or drag & drop image
+
+JPG, PNG (Max 10MB)
+
+Image: Untitled.jpeg (595.50 KB)
+
+Untitled.jpeg
+2
+Upload Audio
+Click or drag & drop audio
+
+MP3, WAV (Max 50MB)
+
+Audio: podcast_audio.wav (72972.86 KB)
+
+podcast_audio.wav
+
+ Generate Video 3
+
+ Toggle Debug Log
+Application Debug Log
+Real-time logs
+[15:14:19] Checking browser support...
+[15:14:19] WebAssembly: true
+[15:14:19] SharedArrayBuffer: true
+[15:14:19] Secure Context: true
+[15:14:19] Protocol: http:
+[15:14:19] Starting FFmpeg loading process...
+[15:14:19] Trying local vendor loading strategy (local-only)...
+[15:14:19] Loading FFmpeg from local vendor files...
+[15:14:19] Resolved coreJSPath: http://localhost:3000/vendor/ffmpeg-core.js
+[15:14:20] FFmpeg successfully loaded!
+[15:14:57] Mounting image: input_image.png
+[15:14:57] Mounting audio: input_audio.mp3
+[15:14:57] Starting FFmpeg run command...
+[15:14:57] Command: ffmpeg -loop 1 -i input_image.png -i input_audio.mp3 -c:v libx264 -tune stillimage -pix_fmt yuv420p -shortest output_video.mp4
+[15:14:58] [FFMPEG Error] ffmpeg version 9e96b1c Copyright (c) 2000-2020 the FFmpeg developers
+[15:14:58] [FFMPEG Error] built with emcc (Emscripten gcc/clang-like replacement) 2.0.8 (d059fd603d0b45b584f634dc2365bc9e9a6ec1dd)
+[15:14:58] [FFMPEG Error] configuration: --target-os=none --arch=x86_32 --enable-cross-compile --disable-x86asm --disable-inline-asm --disable-stripping --disable-programs --disable-doc --disable-debug --disable-runtime-cpudetect --disable-autodetect --extra-cflags='-O3 --closure 1 -I/src/build/include -s USE_PTHREADS=1' --extra-cxxflags='-O3 --closure 1 -I/src/build/include -s USE_PTHREADS=1' --extra-ldflags='-O3 --closure 1 -I/src/build/include -s USE_PTHREADS=1 -L/src/build/lib' --pkg-config-flags=--static --nm=llvm-nm --ar=emar --ranlib=emranlib --cc=emcc --cxx=em++ --objcc=emcc --dep-cc=emcc --enable-gpl --enable-nonfree --enable-zlib --enable-libx264 --enable-libx265 --enable-libvpx --enable-libwavpack --enable-libmp3lame --enable-libfdk-aac --enable-libtheora --enable-libvorbis --enable-libfreetype --enable-libopus --enable-libwebp --enable-libass --enable-libfribidi
+[15:14:58] [FFMPEG Error] libavutil 56. 51.100 / 56. 51.100
+[15:14:58] [FFMPEG Error] libavcodec 58. 91.100 / 58. 91.100
+[15:14:58] [FFMPEG Error] libavformat 58. 45.100 / 58. 45.100
+[15:14:58] [FFMPEG Error] libavdevice 58. 10.100 / 58. 10.100
+[15:14:58] [FFMPEG Error] libavfilter 7. 85.100 / 7. 85.100
+[15:14:58] [FFMPEG Error] libswscale 5. 7.100 / 5. 7.100
+[15:14:58] [FFMPEG Error] libswresample 3. 7.100 / 3. 7.100
+[15:14:58] [FFMPEG Error] libpostproc 55. 7.100 / 55. 7.100
+[15:14:58] [FFMPEG Error] Input #0, image2, from 'input_image.png':
+[15:14:58] [FFMPEG Error] Duration: 00:00:00.04, start: 0.000000, bitrate: 121957 kb/s
+[15:14:58] [FFMPEG Error] Stream #0:0: Video: mjpeg (Baseline), yuvj420p(pc, bt470bg/unknown/unknown), 1408x768 [SAR 1:1 DAR 11:6], 25 fps, 25 tbr, 25 tbn, 25 tbc
+[15:14:58] [FFMPEG Error] Guessed Channel Layout for Input Stream #1.0 : mono
+[15:14:58] [FFMPEG Error] Input #1, wav, from 'input_audio.mp3':
+[15:14:58] [FFMPEG Error] Duration: 00:25:56.75, bitrate: 384 kb/s
+[15:14:58] [FFMPEG Error] Stream #1:0: Audio: pcm_s16le ([1][0][0][0] / 0x0001), 24000 Hz, mono, s16, 384 kb/s
+[15:14:58] [FFMPEG Error] Stream mapping:
+[15:14:58] [FFMPEG Error] Stream #0:0 -> #0:0 (mjpeg (native) -> h264 (libx264))
+[15:14:58] [FFMPEG Error] Stream #1:0 -> #0:1 (pcm_s16le (native) -> aac (native))
+[15:14:58] [FFMPEG Error] [swscaler @ 0x1b9afc0] deprecated pixel format used, make sure you did set range correctly
+[15:14:58] [FFMPEG Error] [libx264 @ 0x1a6a840] using SAR=1/1
+[15:14:58] [FFMPEG Error] [libx264 @ 0x1a6a840] using cpu capabilities: none!
+[15:14:58] [FFMPEG Error] [libx264 @ 0x1a6a840] profile High, level 3.2, 4:2:0, 8-bit
+[15:14:58] [FFMPEG Error] [libx264 @ 0x1a6a840] 264 - core 160 - H.264/MPEG-4 AVC codec - Copyleft 2003-2020 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:-3:-3 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=2.00:0.70 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-4 threads=6 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=23.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.20
+[15:14:58] [FFMPEG Error] Output #0, mp4, to 'output_video.mp4':
+[15:14:58] [FFMPEG Error] Metadata:
+[15:14:58] [FFMPEG Error] encoder : Lavf58.45.100
+[15:14:58] [FFMPEG Error] Stream #0:0: Video: h264 (libx264) (avc1 / 0x31637661), yuv420p(progressive), 1408x768 [SAR 1:1 DAR 11:6], q=-1--1, 25 fps, 12800 tbn, 25 tbc
+[15:14:58] [FFMPEG Error] Metadata:
+[15:14:58] [FFMPEG Error] encoder : Lavc58.91.100 libx264
+[15:14:58] [FFMPEG Error] Side data:
+[15:14:58] [FFMPEG Error] cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[15:14:58] [FFMPEG Error] Stream #0:1: Audio: aac (LC) (mp4a / 0x6134706D), 24000 Hz, mono, fltp, 69 kb/s
+[15:14:58] [FFMPEG Error] Metadata:
+[15:14:58] [FFMPEG Error] encoder : Lavc58.91.100 aac
+[15:14:58] [FFMPEG Error] frame= 2 fps=0.0 q=0.0 size= 0kB time=00:00:00.00 bitrate=N/A speed= 0x
+[15:14:59] [FFMPEG Error] frame= 16 fps= 14 q=0.0 size= 0kB time=00:00:00.00 bitrate=N/A speed= 0x
+[15:14:59] [FFMPEG Error] frame= 30 fps= 18 q=0.0 size= 0kB time=00:00:00.00 bitrate=N/A speed= 0x
+[15:15:00] [FFMPEG Error] frame= 44 fps= 20 q=0.0 size= 0kB time=00:00:00.00 bitrate=N/A speed= 0x
+[15:15:01] [FFMPEG Error] frame= 52 fps= 18 q=28.0 size= 256kB time=00:00:00.00 bitrate=N/A speed= 0x
+[15:15:01] [FFMPEG Error] frame= 63 fps= 19 q=28.0 size= 256kB time=00:00:00.42 bitrate=4916.1kbits/s speed=0.127x
+[15:15:02] [FFMPEG Error] frame= 74 fps= 19 q=28.0 size= 256kB time=00:00:00.85 bitrate=2458.1kbits/s speed=0.216x
+[15:15:02] [FFMPEG Error] frame= 86 fps= 19 q=28.0 size= 256kB time=00:00:01.36 bitrate=1536.3kbits/s speed=0.303x
+[15:15:03] [FFMPEG Error] frame= 97 fps= 19 q=28.0 size= 256kB time=00:00:01.87 bitrate=1117.3kbits/s speed=0.367x
+[15:15:03] [FFMPEG Error] frame= 110 fps= 19 q=28.0 size= 256kB time=00:00:02.30 bitrate= 910.4kbits/s speed=0.407x
+[15:15:04] [FFMPEG Error] frame= 121 fps= 20 q=28.0 size= 256kB time=00:00:02.73 bitrate= 768.1kbits/s speed=0.443x
+[15:15:04] [FFMPEG Error] frame= 131 fps= 20 q=28.0 size= 256kB time=00:00:03.15 bitrate= 664.3kbits/s speed=0.474x
+[15:15:05] [FFMPEG Error] frame= 142 fps= 20 q=28.0 size= 256kB time=00:00:03.58 bitrate= 585.2kbits/s speed=0.498x
+[15:15:05] [FFMPEG Error] frame= 153 fps= 20 q=28.0 size= 256kB time=00:00:04.01 bitrate= 523.0kbits/s speed=0.519x
+[15:15:06] [FFMPEG Error] frame= 163 fps= 20 q=28.0 size= 256kB time=00:00:04.52 bitrate= 463.8kbits/s speed=0.55x
+[15:15:06] [FFMPEG Error] frame= 174 fps= 20 q=28.0 size= 256kB time=00:00:04.86 bitrate= 431.2kbits/s speed=0.555x
+[15:15:07] [FFMPEG Error] frame= 183 fps= 20 q=28.0 size= 256kB time=00:00:05.29 bitrate= 396.5kbits/s speed=0.571x

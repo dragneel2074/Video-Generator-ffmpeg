@@ -23,7 +23,9 @@ const mimeTypes = {
     '.mp4': 'video/mp4',
     '.webm': 'video/webm',
     '.mp3': 'audio/mpeg',
-    '.wav': 'audio/wav'
+    '.wav': 'audio/wav',
+    // Additional types for FFmpeg.wasm files
+    '.worker.js': 'application/javascript'
 };
 
 // Required headers for FFmpeg.wasm
@@ -59,7 +61,7 @@ function serveFile(res, filePath) {
         };
         
         // Add CORP header for cross-origin resources (WASM and JS files)
-        if (mimeType === 'application/wasm' || mimeType === 'application/javascript') {
+        if (mimeType === 'application/wasm' || mimeType === 'application/javascript' || filePath.includes('/vendor/')) {
             headers['Cross-Origin-Resource-Policy'] = 'cross-origin';
         }
         

@@ -185,7 +185,7 @@ class VideoGenerator {
         const { createFFmpeg, fetchFile } = FFmpeg;   // global from /vendor/ffmpeg.min.js
         const base = window.location.origin;
 
-        const coreJS   = `${base}/vendor/ffmpeg-core.js`;
+        const coreJS = `${base}/vendor/ffmpeg-core.js`;
         const wasmPath = `${base}/vendor/ffmpeg-core.wasm`;
         const workerPath = `${base}/vendor/ffmpeg-core.worker.js`;
 
@@ -213,7 +213,7 @@ class VideoGenerator {
                 this.logDebug(`Mock FFmpeg run: ${args.join(' ')}`);
                 await new Promise(r => setTimeout(r, 1000));
             },
-            setLogger: () => {}
+            setLogger: () => { }
         };
     }
 
@@ -237,14 +237,39 @@ class VideoGenerator {
             this.logDebug(`Writing ${audName}`);
             this.ffmpeg.FS('writeFile', audName, await this.fileToUint8Array(this.audioFile));
 
+            // const cmd = [
+            //     '-loop', '1',
+            //     '-i', imgName,
+            //     '-i', audName,
+            //     '-c:v', 'libx264',
+            //     '-tune', 'stillimage',
+            //     '-pix_fmt', 'yuv420p',
+            //     '-shortest',
+            //     outName
+            // ];
+            // Located inside the generateVideo() method
             const cmd = [
                 '-loop', '1',
+                '-r', '30',
                 '-i', imgName,
                 '-i', audName,
+
+                // 🎥 Video settings (Optimized for MAX SPEED)
                 '-c:v', 'libx264',
+                '-crf', '28',         // Lowest acceptable quality for smallest file size
+                '-preset', 'ultrafast', // Crucial for speed: minimum CPU usage
                 '-tune', 'stillimage',
+                '-vf', 'scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1', // 720p resolution for faster processing
                 '-pix_fmt', 'yuv420p',
+
+                // 🔊 Audio settings (ZERO COMPROMISE)
+                '-c:a', 'aac',
+                '-b:a', '384k',       // Highest recommended YouTube stereo bitrate
+                '-ar', '48000',      // Professional audio sample rate (48kHz)
+
+                // Finishers
                 '-shortest',
+                '-movflags', '+faststart',
                 outName
             ];
             this.logDebug(`Run: ffmpeg ${cmd.join(' ')}`);
@@ -311,7 +336,7 @@ window.toggleDebugLog = () => {
 };
 
 /* ----------  BOOTSTRAP  ---------- */
-(function() {
+(function () {
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => new VideoGenerator());
     } else {
